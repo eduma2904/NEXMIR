@@ -41,29 +41,15 @@
  for(const [id,key] of Object.entries(menuItems)){const b=document.getElementById(id),g=b?.querySelector('span[aria-hidden]');if(g){g.className='mx-nav-ico';g.innerHTML=svg(key)}}
 
  /* Grupos */
- const GROUPS={
-  dashboard:{views:['dashboard']},
-  study:{views:['study']},
-  practice:{label:'Practicar',title:'Practicar',views:['reviews','bank','simulations','battles','focus'],items:[
-   {view:'reviews',label:'Repasos',hint:'Flashcards pendientes',badge:true},
-   {view:'bank',label:'Banqueo',hint:'Preguntas por tema'},
-   {view:'simulations',label:'Simulacros',hint:'Mini-MIR y completos'},
-   {view:'battles',label:'Batallas',hint:'Contra otro estudiante'},
-   {view:'focus',label:'Modo Focus',hint:'Sesión concentrada'}]},
-  progress:{label:'Progreso',title:'Mi avance',views:['progress','errors','bookmarks'],items:[
-   {view:'progress',label:'Progreso',hint:'Precisión y cobertura'},
-   {view:'errors',label:'Mis errores',hint:'Repasa lo fallado'},
-   {view:'bookmarks',label:'Marcadas',hint:'Tu lista guardada'}]},
-  more:{label:'Más',title:'Más opciones',views:['calendar','goal','arcade','profile'],items:[
-   {view:'calendar',label:'Plan de estudio',hint:'Tu semana adaptativa'},
-   {view:'goal',label:'Mi plaza MIR',hint:'Objetivo y baremo'},
-   {view:'arcade',label:'Arcade',hint:'Repasa jugando'},
-   {view:'profile',label:'Perfil',hint:'Cuenta y apariencia'},
-   {action:'guide',label:'Guía',hint:'Repetir el tutorial',icon:'guide'},
-   {action:'admin',label:'Panel Admin',hint:'Solo administradores',icon:'admin',admin:true},
-   {action:'logout',label:'Cerrar sesión',hint:'Salir de NEXMIR',icon:'logout',danger:true}]}
- };
- const BAR=[['dashboard','Inicio','dashboard'],['study','Estudiar','study'],['practice','Practicar','practice'],['progress','Progreso','progress'],['more','Más','more']];
+  const GROUPS={
+   dashboard:{views:['dashboard']},study:{views:['study']},bank:{views:['bank']},reviews:{views:['reviews']},
+   more:{label:'Más',title:'Más opciones',views:['simulations','errors','bookmarks','progress','goal','calendar','battles','arcade','profile'],items:[
+    {view:'simulations',label:'Simulacros',hint:'Mini-MIR y completos'}, {view:'errors',label:'Mis errores',hint:'Repasa lo fallado'}, {view:'bookmarks',label:'Marcadas',hint:'Tu lista guardada'},
+    {view:'progress',label:'Progreso',hint:'Precisión y cobertura'}, {view:'goal',label:'Mi plaza MIR',hint:'Objetivo y baremo'}, {view:'calendar',label:'Plan de estudio',hint:'Tu semana adaptativa'},
+    {view:'battles',label:'Batallas',hint:'Contra otro estudiante'}, {view:'arcade',label:'Arcade',hint:'Repasa jugando'}, {view:'profile',label:'Perfil',hint:'Cuenta y personalización'},
+    {action:'guide',label:'Guía',hint:'Repetir el tutorial',icon:'guide'}, {action:'admin',label:'Panel Admin',hint:'Solo administradores',icon:'admin',admin:true}, {action:'logout',label:'Cerrar sesión',hint:'Salir de NEXMIR',icon:'logout',danger:true}]}
+  };
+  const BAR=[['dashboard','Inicio','dashboard'],['study','Estudiar','study'],['bank','Banqueo','bank'],['reviews','Repasos','reviews'],['more','Más','more']];
 
  const bar=document.createElement('nav');bar.id='mxBottomNav';bar.setAttribute('aria-label','Navegación principal');bar.hidden=true;
  bar.innerHTML='<span class="mx-bar-ind" aria-hidden="true"></span>'+BAR.map(([g,label,icon])=>`<button type="button" class="mx-tab" data-group="${g}" aria-label="${label}">${svg(icon)}<span class="mx-tab-label">${label}</span><b class="mx-tab-badge" hidden></b></button>`).join('');
@@ -78,7 +64,7 @@
  const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].views.includes(v));
  function dueCount(){const b=document.getElementById('dueBadge');return b&&!b.classList.contains('hidden')?(parseInt(b.textContent,10)||0):0}
  function syncBadge(){
-  const n=dueCount(),tab=$('.mx-tab[data-group="practice"] .mx-tab-badge',bar);
+  const n=dueCount(),tab=$('.mx-tab[data-group="reviews"] .mx-tab-badge',bar);
   tab.hidden=!n;tab.textContent=n>99?'99+':String(n);
   const row=$('.mx-sheet-item[data-view="reviews"] .mx-item-badge',sheet);if(row){row.hidden=!n;row.textContent=String(n)}
  }

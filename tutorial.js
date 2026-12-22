@@ -3,11 +3,9 @@
   'use strict';
   const steps = [
     ['dashboard','#view-dashboard .home-hero','¡Bienvenido a NEXMIR!','Aquí tienes una propuesta de estudio y accesos a tus repasos y asignaturas. Los resúmenes cambian conforme estudias.'],
-    ['dashboard','#view-dashboard .home-hero-actions','Accesos rápidos','Desde aquí puedes ir a Repasos o explorar asignaturas. El bloque Focus y las recomendaciones aparecen según tu actividad.'],
+    ['dashboard','#view-dashboard .home-hero-actions','Accesos rápidos','Desde aquí puedes ir a Repasos o explorar asignaturas. Las recomendaciones aparecen según tu actividad.'],
     ['study','#view-study > .section-head','Estudiar: asignaturas','Busca una asignatura y entra para explorar temas y subtemas con teoría y flashcards.'],
     ['study','#studyGrid .specialty-card:first-child','Dentro de una asignatura','Abre una tarjeta de asignatura; en sus ventanas podrás filtrar «Todo», «Teoría» y «Flashcards». Usa «? Ayuda» para conocer los controles.'],
-    ['focus','#view-focus .focus-setup-grid > .card:first-child','Preparar Focus','Elige duración, asignatura y tema antes de preparar tu misión. Una sesión válida de al menos 10 minutos puede contar para la racha.'],
-    ['focus','#view-focus .focus-hero-stats','Racha y ritmo','Aquí están tus días de racha, congeladores y XP. Más abajo se elige la duración; las respuestas demasiado rápidas pueden no contar como estudio válido.'],
     ['reviews','#view-reviews .review-filters','Repasos de hoy','Verás cuántas tarjetas son para repasar (ya las viste) y cuántas son nuevas, con un límite diario para no saturarte. Filtra por asignatura, tema o subtema, elige el tamaño de la sesión y valora cuánto recordabas.'],
     ['bank','#view-bank .bank-selector-head','Banqueo por temas','Selecciona una o varias especialidades y después los temas, el número de preguntas, la corrección y el origen.'],
     ['bank','#startBankBtn','Resolver preguntas','Al comenzar se abre una ventana para responder, navegar, marcar y descartar opciones. Al finalizar verás explicación y corrección.'],
@@ -31,17 +29,14 @@
     ['simulations','#tutorialReviewDemo','Así se revisa un simulacro','Al entregar verás el resumen con tus netas MIR, la lista de preguntas por colores (verde acierto, rojo fallo, gris en blanco) y la explicación de cada una. Es una demostración: no guarda nada.']
   ];
   // Recorrido corto (8 pasos); el completo sigue disponible desde Perfil.
-  const shortIds=[0,2,6,7,10,26,20,25];
+  const shortIds=[0,2,4,5,8,24,18,23];
   let plan=steps;
   const dialogHelp = {
     studyDialog:['Temas y teoría','Usa las pestañas para separar teoría y flashcards. Abre un contenido y regresa al tema con la X o la tecla Esc.'],
     cardDialog:['Flashcards','Piensa la respuesta antes de revelarla. Después indica cuánto recordabas; esa valoración programa el próximo repaso.'],
     questionDialog:['Preguntas','Elige una alternativa y usa los controles para avanzar. Puedes marcar o descartar opciones; revisa la explicación tras corregir. Cerrar conserva el borrador del banqueo.'],
     simDialog:['Simulacro','Consulta el cronómetro, navega entre preguntas y entrega al terminar. La revisión final muestra respuestas, netas y explicaciones.'],
-    focusSessionDialog:['Sesión Focus','Responde con atención, revisa la corrección y continúa. Saltar preguntas o marcar respuestas de forma apresurada no ayuda a completar una sesión válida.'],
     paceWarningDialog:['Aviso de ritmo','NEXMIR te avisa si pasas demasiado rápido. Tómate tiempo para leer y razonar; las respuestas sin estudio real pueden no contar para la racha.'],
-    focusSummaryDialog:['Resumen de Focus','Consulta preguntas válidas, tiempo activo, XP y evolución de dominio. Los saltos y las respuestas apresuradas no suman como actividad válida.'],
-    focusMissionDialog:['Misión Focus','La misión reúne tareas de estudio concretas. Revisa sus objetivos antes de comenzar.'],
     freezeNoticeDialog:['Congelador de racha','Si un día no estudias, un congelador disponible puede proteger la racha. El máximo es de tres oportunidades por mes.'],
     imageViewerDialog:['Imagen ampliada','Examina la imagen y cierra esta ventana para volver a la pregunta.'],
     studyTimerDialog:['Cronómetro','El tiempo cuenta durante actividad de estudio con esta pestaña visible. Puedes pausarlo manualmente.'],
@@ -224,13 +219,13 @@
     }else{tweenId++;paint(main);curMain=main}
     placeCard(main);
   }
-  function startTour(auto=false,full=false){if(!state.user)return;plan=full?steps:shortIds.map(i=>steps[i]);initialTour=auto;if(auto)setSeen();openDialogs().forEach(d=>{if(['studyDialog','cardDialog','questionDialog','simDialog','focusSessionDialog'].includes(d.id))d.close()});lastFocus=document.activeElement;show(0)}
+  function startTour(auto=false,full=false){if(!state.user)return;plan=full?steps:shortIds.map(i=>steps[i]);initialTour=auto;if(auto)setSeen();openDialogs().forEach(d=>{if(['studyDialog','cardDialog','questionDialog','simDialog'].includes(d.id))d.close()});lastFocus=document.activeElement;show(0)}
   function maybeAuto(restored){clearTimeout(autoTimer);if(!state.user||getSeen()||!isNewAccount())return;const userId=state.user.id;const launch=()=>{if(state.user?.id!==userId||getSeen()||index>=0)return;if(openDialogs().length){autoTimer=setTimeout(launch,2000);return}startTour(true)};autoTimer=setTimeout(launch,restored?2500:1000)}
   function attachDialogHelp(){
     openDialogs().forEach(d=>{if(!dialogHelp[d.id]||d.querySelector('.tutorial-dialog-help'))return;
       const btn=el('button','btn mini tutorial-dialog-help');btn.type='button';btn.innerHTML=`${NxIcon('help')} Ayuda`;btn.setAttribute('aria-label','Ayuda para esta ventana');
       btn.onclick=()=>{d.querySelector(':scope > .tutorial-dialog-note')?.remove();const note=el('aside','tutorial-dialog-note');note.setAttribute('role','status');const heading=el('strong','');heading.textContent=dialogHelp[d.id][0];const p=el('p','');p.textContent=dialogHelp[d.id][1];const close=el('button','icon-btn');close.type='button';close.textContent='×';close.setAttribute('aria-label','Cerrar ayuda');close.onclick=()=>note.remove();note.append(heading,close,p);d.append(note)};
-      const head=d.id==='simDialog' ? d.querySelector('.sim-top,.sim-results-top .dialog-head') : d.querySelector('.dialog-head,.focus-session-top,.tutorial-guide-head');
+      const head=d.id==='simDialog' ? d.querySelector('.sim-top,.sim-results-top .dialog-head') : d.querySelector('.dialog-head,.tutorial-guide-head');
       if(head){btn.classList.add('in-header');const close=head.querySelector(':scope > .icon-btn');if(close)head.insertBefore(btn,close);else head.append(btn)}
       else d.append(btn);
     });

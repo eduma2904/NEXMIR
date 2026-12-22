@@ -10,8 +10,7 @@
  /* Contexto de estudio activo */
  function context(){
   const st=S();if(!st)return null;
-  const focusOpen=$('#focusSessionDialog')?.open;
-  if(focusOpen)return{type:'focus'};
+
   const qd=$('#questionDialog');
   if(qd?.open&&qd.querySelector('#bankStem')&&st.bank?.pool?.[st.bank.index])return{type:'bank',n:(st.bank.pool[st.bank.index].options||[]).length};
   const sd=$('#simDialog');
@@ -32,7 +31,7 @@
   const onChoice=!!e.target?.closest?.('.answer-choice');
 
   /* A–E eligen la alternativa (equivale a 1–5) */
-  if(!e.shiftKey&&/^[a-e]$/.test(k)&&['bank','sim','focus','battle'].includes(ctx.type)){
+  if(!e.shiftKey&&/^[a-e]$/.test(k)&&['bank','sim','battle'].includes(ctx.type)){
    const i=k.charCodeAt(0)-96;
    if(ctx.n===undefined||i<=ctx.n){e.preventDefault();e.stopImmediatePropagation();press(i)}
    return;

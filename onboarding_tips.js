@@ -3,7 +3,6 @@
 (() => {
  'use strict';
  const TIPS={
-  focus:['Modo Focus','Elige duración, asignatura y tema. Una sesión válida de al menos 10 minutos puede contar para tu racha; las respuestas demasiado rápidas no cuentan como estudio.'],
   battles:['Batallas','Crea una sala o entra con un código para resolver el mismo bloque frente a otro estudiante.'],
   arcade:['Arcade','Repasa jugando. Código Vital es el ahorcado médico: en PC escribe con el teclado y en móvil toca las letras. No suma XP ni racha.'],
   errors:['Mis errores','Aquí están las preguntas que fallaste. Usa «Repasar» para volver al contenido relacionado.'],

@@ -25,7 +25,7 @@
   // iOS can keep pixel dimensions set by an earlier desktop resize after rotation.
   function clearStaleDialogSizes(){
     if(window.innerWidth>760)return;
-    for(const id of ['studyDialog','cardDialog','questionDialog','simDialog','focusSessionDialog']){
+    for(const id of ['studyDialog','cardDialog','questionDialog','simDialog']){
       const dialog=document.getElementById(id);if(!dialog)continue;
       dialog.style.removeProperty('width');dialog.style.removeProperty('height');
       dialog.style.removeProperty('--dialog-width');dialog.style.removeProperty('--dialog-height');

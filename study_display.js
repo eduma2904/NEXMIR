@@ -13,6 +13,7 @@
     document.querySelectorAll('[data-text-scale="smaller"]').forEach(el=>el.disabled=scale===levels[0]);
     document.querySelectorAll('[data-text-scale="larger"]').forEach(el=>el.disabled=scale===levels.at(-1));
   }
+  window.nxSetQuestionScale=value=>{scale=levels.includes(Number(value))?Number(value):1;apply()};
   function change(direction){
     const current=Math.max(0,levels.indexOf(scale));
     scale=levels[Math.max(0,Math.min(levels.length-1,current+direction))];
@@ -32,10 +33,10 @@
     return box;
   }
   function sync(){
-    ['questionDialog','simDialog','focusSessionDialog'].forEach(id=>{
+    ['questionDialog','simDialog'].forEach(id=>{
       const dialog=document.getElementById(id);
       if(!dialog)return;
-      const anchor=dialog.querySelector('.highlight-toolbar,.sim-review-detail-head,.focus-session-meta');
+      const anchor=dialog.querySelector('.highlight-toolbar,.sim-review-detail-head');
       if(!anchor)return;
       let control=dialog.querySelector('.question-text-controls');
       if(!control)control=controls();
