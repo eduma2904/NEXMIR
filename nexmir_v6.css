@@ -57,3 +57,158 @@ html,body,button,input,select,textarea{font-family:var(--nx-body)!important}body
 :root[data-nx-reduce="true"] :is(.btn,.nav-item,.sidebar,.answer-choice,.mcq-option,.flash-front,.flash-back,.nx-session-grid){animation:none!important;transition:none!important;scroll-behavior:auto!important}
 :root[data-theme-mode] :is(.arcade-game,.battle-review-history){background:var(--surface)!important;border-color:var(--line)!important}.arcade-game:nth-child(1) .type-icon{color:var(--n-primary)!important}.arcade-game:nth-child(2) .type-icon{color:var(--green)!important}.arcade-game:nth-child(3) .type-icon{color:#E8AD43!important}.arcade-game .type-icon{width:58px;height:58px;font-size:26px;border-radius:8px!important}.arcade-game h3{font-size:22px!important}.nx-arcade-art{height:82px;border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--n-primary);background:var(--surface2);border-radius:6px}.nx-arcade-art svg{width:68px;height:68px}.arcade-game:nth-child(2) .nx-arcade-art{color:var(--green)}.arcade-game:nth-child(3) .nx-arcade-art{color:#C78D28}.nx-battle-banner{padding:18px 20px;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px}.nx-battle-banner strong{font-family:var(--nx-title);font-size:clamp(28px,4vw,48px);color:var(--n-primary)}.nx-battle-banner .nx-i{font-size:2.5rem}.nx-battle-banner p{margin:0;color:var(--muted)}
 :root[data-nx-appearance="sepia"] :is(.auth-card,.topbar,.sidebar,.dialog,.card,.list-item,.flash-back,.mcq-option,.sim-option,.btn:not(.primary):not(.violet-btn),input,select,textarea,.sim-top,.sim-side,.sim-bottom){background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)!important}
+
+/* V6.0.1 — Correcciones de la revision visual, sin cambios de datos. */
+:root{--nx-frame-pad:clamp(18px,2vw,28px);--nx-session-pad:clamp(14px,2vw,26px)}
+:root[data-theme-mode] #view-dashboard .home-section{padding:var(--nx-frame-pad)!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface)!important;min-width:0;overflow:visible}
+#view-dashboard .home-section-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px}
+#view-dashboard .home-section-head>div{flex:1 1 150px;min-width:0}
+#view-dashboard .home-section-head .link-btn{flex:0 0 auto;max-width:100%;white-space:normal;line-height:1.35;padding:7px 10px!important;border:1px solid var(--line);border-radius:7px;color:var(--n-primary)}
+#view-dashboard .home-section-head h3,#view-dashboard .home-question h4{line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
+#view-dashboard .home-section-head p{margin:0;line-height:1.45}
+#view-dashboard .home-split{align-items:stretch!important;gap:20px}
+#view-dashboard .home-split>*{min-width:0}
+#view-dashboard .home-question .chip{white-space:normal;line-height:1.45;max-width:100%}
+#view-dashboard .home-option{min-width:0;white-space:normal;line-height:1.5}
+#view-dashboard .home-activity-item{gap:12px;padding:12px 0!important;min-width:0}
+#view-dashboard .home-activity-item>div{min-width:0}
+#view-dashboard .home-hero{min-height:0!important;padding:clamp(24px,3vw,38px)!important}
+#view-dashboard .home-hero-copy{max-width:none!important;width:100%}
+#view-dashboard .home-hero-actions{flex-wrap:wrap}
+#view-dashboard #quickStudyPanel .section-head{margin-top:0!important}
+#view-dashboard #quickStudyPanel .row{gap:12px;align-items:end;flex-wrap:wrap}
+#view-dashboard #quickStudyPanel label{max-width:100%;min-width:0!important}
+#view-dashboard .home-kpis{gap:12px!important;border:0!important}
+:root[data-theme-mode] #view-dashboard .home-kpi{border:1px solid var(--line)!important;border-radius:10px!important;padding:18px!important;min-width:0;overflow-wrap:anywhere}
+#view-dashboard .home-kpi strong{line-height:1.25!important;margin-block:6px!important}
+/* Text never collides with card borders, filters, headings or action controls. */
+:root[data-theme-mode] :is(.card,.home-section,.dialog-head,.section-head) :is(h2,h3,h4){min-width:0;line-height:1.3;overflow-wrap:anywhere}
+:root[data-theme-mode] :is(.card,.home-section) :is(p,.path,.metric-label){min-width:0;overflow-wrap:anywhere}
+#studyDialogBody{min-width:0;max-width:100%}
+#studyDialogBody .dialog-head{gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px!important}
+#studyDialogBody .dialog-head>div:first-child{flex:1 1 220px;min-width:0}
+#studyDialogBody .specialty-topic-search{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 14px!important}
+#studyDialogBody .specialty-topic-search>div{flex:1 1 170px}
+#studyDialogBody #studyTopicSearch{flex:1 1 280px;width:auto;min-width:0;max-width:none}
+#studyTopicGrid{gap:14px!important;align-items:stretch}
+:root[data-theme-mode] #studyTopicGrid .specialty-card{position:relative;padding:20px 22px!important;border:1px solid var(--line)!important;border-left:3px solid color-mix(in srgb,var(--n-primary) 70%,var(--line))!important;border-radius:10px!important}
+#studyTopicGrid .specialty-card h3{font-size:clamp(16px,1.25vw,20px)!important;margin:0 0 8px!important;line-height:1.35!important}
+#studyTopicGrid .specialty-card p{margin:0 0 14px!important}
+#studyTopicGrid .specialty-card .progress-track{height:7px!important;margin:8px 0 12px!important}
+#studyTopicGrid .specialty-card:hover{border-color:var(--n-primary)!important;background:color-mix(in srgb,var(--surface) 96%,var(--n-primary))!important}
+/* Reviews: summary band, reading surface with all existing options. */
+:root[data-theme-mode] #view-reviews .review-hero{min-height:0!important;background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--line)!important;padding:var(--nx-frame-pad)!important;display:flex;flex-direction:column;gap:12px}
+:root[data-theme-mode] #view-reviews .review-hero :is(h1,p,.muted){color:var(--text)!important;margin:0;line-height:1.45}
+#view-reviews .review-hero h1{font-size:clamp(25px,2.5vw,36px)!important;line-height:1.2!important;letter-spacing:-.025em}
+#view-reviews .review-hero>p{color:var(--muted)!important}
+#view-reviews .review-hero .chip{align-self:flex-start}
+#view-reviews .review-hero :is(.review-filters,.review-prefs){margin:0!important;gap:14px!important}
+#view-reviews .review-hero label{color:var(--muted)!important;min-width:0;font-weight:600}
+#view-reviews .review-hero select{width:100%;min-width:0;max-width:100%;margin-top:5px}
+#view-reviews .review-hero .review-start{border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap;gap:12px;margin-top:4px}
+#view-reviews .review-hero .review-start>span{flex:1 1 180px}
+#view-reviews>.grid.cols-3{gap:14px!important}
+#view-reviews>.grid.cols-3>.card{padding:18px!important;border-top:3px solid var(--n-primary)!important}
+/* Stable single scroll region for the active bank question and its panel. */
+#questionDialog[open]:has(.bank-question-workspace){padding:0!important;overflow:hidden!important;min-width:0!important;min-height:0!important}
+#questionDialog[open]:has(.bank-question-workspace) #questionDialogBody{display:flex!important;flex-direction:column!important;flex:1 1 0;min-height:0!important;height:100%!important;max-height:100%!important;min-width:0;overflow:hidden!important;padding:0!important;gap:0!important}
+#questionDialog[open]:has(.bank-question-workspace) #questionDialogBody>.nx-session-grid{flex:1 1 0!important;min-height:0!important;min-width:0;overflow:hidden!important;align-items:stretch;gap:0!important;padding:0!important}
+#questionDialog[open]:has(.bank-question-workspace) .nx-session-main{min-height:0!important;min-width:0;overflow:auto!important;overscroll-behavior:contain;padding:16px var(--nx-session-pad) 20px;scrollbar-gutter:stable}
+#questionDialog[open]:has(.bank-question-workspace) .bank-question-workspace{overflow:visible!important;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;gap:16px!important}
+#questionDialog[open]:has(.bank-question-workspace) .bank-question-workspace:not(.has-question-image){display:flex!important;flex-direction:column!important}
+#questionDialog #bankStem{margin:0!important;padding:0!important;min-height:0!important;max-width:none!important;line-height:var(--nx-reading-line)!important}
+#questionDialog .bank-question-options .mcq-options{gap:9px!important}
+#questionDialog .bank-question-options .mcq-option{min-height:0!important}
+#questionDialog[open]:has(.bank-question-workspace) .nx-session-side{max-height:none!important;min-height:0;overflow:auto;padding:18px;max-width:100%;background:var(--surface2);border-left:1px solid var(--line)}
+#questionDialog[open]:has(.bank-question-workspace) #questionDialogBody>.bank-nav-actions{flex:0 0 auto!important;min-height:0;max-height:38dvh!important;overflow:auto!important;position:relative!important;bottom:auto!important;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px!important;justify-content:flex-start;padding:12px var(--nx-session-pad) max(12px,env(safe-area-inset-bottom))!important;margin:0!important;border-top:1px solid var(--line);background:var(--surface)!important}
+#questionDialog .bank-nav-actions .btn{min-height:40px!important;white-space:normal!important;line-height:1.25!important;font-size:13px!important;flex:0 1 auto;max-width:100%;padding:8px 13px!important}
+#questionDialog .bank-nav-actions .spacer{flex:1 1 8px}
+#questionDialog .bank-nav-actions>.report-content-action{flex:0 1 auto;display:flex!important;gap:6px;flex-wrap:wrap;max-width:100%}
+#questionDialog .bank-nav-actions>.report-content-action>.btn{font-size:12px!important;flex:0 1 auto}
+#questionDialog[open]:has(.bank-question-workspace) .highlight-toolbar{flex:0 0 auto;min-height:0;margin:0 var(--nx-session-pad) 8px!important}
+#questionDialog .bank-progress-row{flex:0 0 auto;padding:6px var(--nx-session-pad)!important;font-size:12px!important;margin:0!important}
+/* One compact, readable header for study sessions. */
+#questionDialog[open]:has(.bank-question-workspace) .dialog-head,#cardDialog[open] .flash-dialog-head,#simDialog .sim-top{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px 10px!important;min-width:0;flex:0 0 auto;padding:13px var(--nx-session-pad)!important;margin:0!important;border-bottom:1px solid var(--line)}
+:is(#questionDialog,#cardDialog) .dialog-head>div:first-child,#simDialog .sim-top>.grow{flex:1 1 200px!important;min-width:0!important;max-width:100%;order:0}
+:is(#questionDialog,#cardDialog) .dialog-head .path,#simDialog .sim-counter{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;font-size:12px!important}
+:is(#questionDialog,#cardDialog) .dialog-head>.nx-study-tools,#simDialog .sim-top>.nx-study-tools{order:1;flex:0 1 auto;padding:0!important;gap:6px!important;justify-content:flex-start!important}
+#simDialog .sim-top>.sim-timer{order:2}
+:is(#questionDialog,#cardDialog) .dialog-head>.tutorial-dialog-help,#simDialog .sim-top>.tutorial-dialog-help{order:3}
+:is(#questionDialog,#cardDialog) .dialog-head>.icon-btn,#simDialog .sim-top>.icon-btn{order:4}
+.nx-study-tools label.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.nx-study-tools :is(select,.btn){min-height:36px!important;max-width:100%;font-size:13px!important;line-height:1.25!important}
+.nx-study-tools select{min-width:115px!important}
+#simDialog .sim-top>.icon-btn,:is(#questionDialog,#cardDialog) .dialog-head>.icon-btn{flex:0 0 36px!important;min-width:36px!important;width:36px!important;height:36px!important}
+/* Flashcards: a single editorial reading card. No lateral split for question/answer. */
+#cardDialog[open]{padding:0!important;min-width:0!important;min-height:0!important;background:var(--bg)!important;overflow:hidden!important}
+#cardDialog[open] #cardDialogBody{display:flex!important;flex-direction:column!important;gap:0!important;flex:1 1 0;height:100%!important;min-height:0!important;min-width:0;width:100%;max-width:100%;overflow:auto!important;overflow-x:hidden!important;padding:0!important}
+#cardDialog .flash-dialog-head{position:sticky;top:0;background:var(--surface)!important;z-index:5}
+#cardDialog .flash-admin-actions{margin:0!important;padding:8px var(--nx-session-pad) 0!important;align-items:center}
+#cardDialog .flash-admin-actions .btn{width:auto!important;min-height:32px!important;padding:5px 10px!important;font-size:12px!important;line-height:1.2!important}
+#cardDialog .nx-session-grid{width:100%;min-width:0;flex:1 0 auto;gap:20px;align-items:start;padding:clamp(12px,2.2vw,28px) var(--nx-session-pad) 22px;grid-template-columns:minmax(0,1fr) minmax(190px,240px)}
+#cardDialog .nx-session-grid[data-panel="hidden"]{grid-template-columns:minmax(0,1fr)}
+#cardDialog .nx-session-main{width:100%;min-width:0;display:block}
+#cardDialog .flash-study-layout{width:100%!important;max-width:min(var(--nx-reading-width),980px)!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;background:var(--surface)!important;border:1px solid var(--line);border-radius:14px;box-shadow:0 9px 24px color-mix(in srgb,var(--text) 6%,transparent)!important;min-height:0!important;overflow:visible!important}
+#cardDialog .flash-prompt-panel,#cardDialog .flash-answer-panel,#cardDialog .flash-reveal-panel{padding:clamp(20px,3vw,38px)!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;min-width:0;min-height:0!important;flex:0 0 auto}
+#cardDialog .flash-answer-panel,#cardDialog .flash-reveal-panel{border-top:1px solid var(--line)!important}
+#cardDialog .flash-panel-label{font-size:11px!important;letter-spacing:.12em;color:var(--n-primary)!important;font-weight:700;margin:0 0 14px!important}
+#cardDialog .flash-prompt-panel .flash-front{font-size:calc(clamp(19px,1.65vw,25px) * var(--question-text-scale,1))!important;font-weight:500!important;line-height:1.55!important;min-height:0!important;margin:0!important;padding:0!important;max-width:none!important}
+#cardDialog .flash-answer-panel .flash-back{font-size:calc(clamp(17px,1.45vw,22px) * var(--question-text-scale,1))!important;line-height:1.55!important;min-height:0!important;margin:0 0 24px!important;padding:0!important;max-width:none!important}
+#cardDialog .flash-reveal-panel{display:flex!important;flex-direction:column;gap:12px;align-items:center;text-align:center;padding-block:24px!important}
+#cardDialog .flash-reveal-panel p{margin:0!important;font-size:15px!important}
+#cardDialog .flash-reveal-panel .btn{width:min(100%,320px)!important;min-height:44px}
+#cardDialog .rating-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0!important}
+#cardDialog .rating-grid button{width:100%!important;min-width:0!important;min-height:78px!important;padding:9px 5px!important;gap:3px!important;white-space:normal!important;line-height:1.2!important;justify-content:center}
+#cardDialog .rating-grid button>strong{font-size:18px!important}
+#cardDialog .rating-grid button>span{font-size:15px!important}
+#cardDialog .rating-grid button>small{font-size:13px!important}
+#cardDialog .rating-grid button:nth-child(1){background:color-mix(in srgb,var(--red) 6%,var(--surface))!important;color:var(--red)!important}
+#cardDialog .rating-grid button:nth-child(2){background:var(--surface2)!important;color:var(--text)!important}
+#cardDialog .rating-grid button:nth-child(3){background:color-mix(in srgb,var(--green) 9%,var(--surface))!important;color:var(--green)!important}
+#cardDialog .rating-grid button:nth-child(4){background:color-mix(in srgb,#2563EB 8%,var(--surface))!important;color:var(--text)!important;border-color:#2563EB!important}
+#cardDialog .flash-shortcuts{font-size:12px!important;margin:11px 0 0!important;text-align:center}
+#cardDialog .nx-session-side{width:100%;max-height:none!important;margin:0;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:12px;padding:18px!important}
+#cardDialog .nx-session-side h3{margin-bottom:16px!important;line-height:1.3}
+#cardDialogBody>[data-mascot]{margin:0 var(--nx-session-pad) 14px!important;flex:0 0 auto;max-width:calc(100% - 2 * var(--nx-session-pad))}
+#cardDialog :is(.flash-front,.flash-back) img{max-width:100%!important;height:auto!important;object-fit:contain}
+#cardDialog :is(.flash-front,.flash-back) table{max-width:100%;overflow-wrap:anywhere}
+#cardDialog .flash-study-layout :is(.flash-front,.flash-back){overflow-wrap:anywhere}
+/* Simulation: keep layout, use full reading width; quieter timer and clear urgency. */
+#simDialog #simStem{max-width:none!important;width:100%!important;margin-inline:0!important;padding-inline:0!important}
+#simDialog .sim-question{padding-inline:var(--nx-session-pad)!important;min-width:0}
+#simDialog #simTimer{min-width:112px;min-height:36px;padding:7px 11px!important;border:1px solid var(--line)!important;border-radius:7px!important;background:var(--surface2)!important;color:var(--text)!important;font:650 18px/1.25 var(--nx-body)!important;letter-spacing:.035em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+#simDialog #simTimer.warn{background:color-mix(in srgb,#D99A26 12%,var(--surface))!important;color:var(--text)!important;border-color:#B98222!important}
+#simDialog #simTimer.danger{background:color-mix(in srgb,var(--red) 10%,var(--surface))!important;color:var(--red)!important;border-color:var(--red)!important}
+#simDialog .sim-bottom{flex-wrap:wrap!important;gap:8px}
+#simDialog .sim-bottom .btn{white-space:normal!important;line-height:1.25;max-width:100%}
+@media(max-width:1080px){
+ #questionDialog[open]:has(.bank-question-workspace) #questionDialogBody>.nx-session-grid{display:flex;flex-direction:column;overflow:auto!important}
+ #questionDialog[open]:has(.bank-question-workspace) .nx-session-main{overflow:visible!important;flex:0 0 auto}
+ #questionDialog[open]:has(.bank-question-workspace) .nx-session-side{flex:0 0 auto;max-height:35dvh!important;border-top:1px solid var(--line);border-left:0}
+ #cardDialog .nx-session-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ #cardDialog .nx-session-side{max-width:980px;margin:0 auto}
+}
+@media(max-width:620px){
+ #view-dashboard .home-section{padding:16px!important}
+ #view-dashboard .home-kpis{gap:8px!important}
+ #view-dashboard .home-kpi{padding:12px!important}
+ #view-dashboard .home-hero-actions .btn{width:100%}
+ #questionDialog[open]:has(.bank-question-workspace) .dialog-head,#cardDialog[open] .flash-dialog-head,#simDialog .sim-top{padding:9px 12px!important;gap:6px!important}
+ :is(#questionDialog,#cardDialog) .dialog-head>div:first-child,#simDialog .sim-top>.grow{flex-basis:100%!important}
+ #questionDialog[open]:has(.bank-question-workspace) .bank-nav-actions{padding:8px 12px!important}
+ #questionDialog .bank-nav-actions .spacer{display:none!important}
+ #questionDialog .bank-nav-actions .btn{flex:1 1 115px}
+ #questionDialog .bank-nav-actions>.report-content-action{flex:1 1 100%}
+ #cardDialog .rating-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #cardDialog .flash-study-layout{border-radius:10px}
+ #cardDialog .flash-prompt-panel,#cardDialog .flash-answer-panel,#cardDialog .flash-reveal-panel{padding:18px!important}
+ #cardDialog .flash-admin-actions{justify-content:flex-end}
+}
+
+#view-dashboard .nx-home-columns{align-items:start!important}
+#view-dashboard .nx-home-column{display:flex;flex-direction:column;gap:20px;min-width:0}
+#view-reviews .review-hero .nx-review-stats{margin:5px 0 4px!important;gap:12px!important}
+#view-reviews .nx-review-stats>.card{padding:16px!important;background:var(--surface2)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+#view-reviews .nx-review-stats .metric{font-size:clamp(26px,3vw,38px)!important;line-height:1.2;color:var(--text)!important}
+#view-reviews .nx-review-stats .metric-label{margin-top:5px}
+#view-reviews .nx-review-heading{margin:5px 0 0!important;font-size:17px}
